@@ -1,5 +1,6 @@
 import SiteFooter from "@/components/site/site-footer";
 import SiteHeader from "@/components/site/site-header";
+import ScrollFx from "@/components/site/scroll-fx";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site";
 import "nextra-theme-blog/style.css";
 import "@/styles/globals.css";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: `${SITE_NAME} · روایت‌ها و تجربه‌ها`, template: `%s · ${SITE_NAME}` },
   description: SITE_DESCRIPTION,
-  alternates: { canonical: "./", types: { "application/rss+xml": "/rss.xml" } },
+  alternates: { canonical: "./", languages: { fa: "/", en: "/en", "x-default": "/" }, types: { "application/rss+xml": "/rss.xml" } },
   openGraph: { type: "website", siteName: SITE_NAME, locale: "fa_IR", images: ["/images/hero.webp"] },
   twitter: { card: "summary_large_image" },
 };
@@ -44,6 +45,7 @@ export default function RootLayout({ children }) {
             <SiteHeader />
             <main className="site-main">{children}</main>
             <SiteFooter />
+            <ScrollFx />
           </ViewTransitions>
         </ThemeProvider>
       </body>

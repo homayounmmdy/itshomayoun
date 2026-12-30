@@ -88,7 +88,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const baseUrl = SITE_URL
     const pageMap = await getPageMap()
 
-    const entries = parsePageMapItems(pageMap)
+    const entries = [...parsePageMapItems(pageMap), {url: '/en', lastModified: new Date().toISOString()}, {url: '/en/stories', lastModified: new Date().toISOString()}]
 
     return entries.map((entry) => ({
         url: `${baseUrl}${entry.url}`,

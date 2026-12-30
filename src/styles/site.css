@@ -150,3 +150,80 @@ img { display: block; max-width: 100%; }
 @media (max-width: 640px) {
   .site-header__links { gap: 1rem; font-size: .85rem; }
 }
+
+/* ================= v2: 3D hero, scroll motion, bilingual ================= */
+.site-header__lang { border: 1px solid var(--line); border-radius: 999px; padding: .1rem .7rem; color: var(--fg) !important; font-weight: 700; }
+
+/* Hero: always dark, the 3D ruby behind huge type. */
+.hero-x { position: relative; min-height: calc(100svh - 52px); display: grid; place-items: center; overflow: hidden; background: radial-gradient(120% 80% at 50% 0%, #1a0508 0%, #050505 55%, #000 100%); color: #f5f5f7; isolation: isolate; }
+.hero-x .gem { position: absolute; inset: 0; z-index: 0; opacity: 0; transition: opacity 1.6s ease; }
+.hero-x .gem.is-ready { opacity: 1; }
+.hero-x .gem canvas { width: 100% !important; height: 100% !important; display: block; }
+.hero-x__glow { position: absolute; width: 60vmin; height: 60vmin; border-radius: 50%; background: radial-gradient(circle, rgba(220, 30, 50, .45), transparent 65%); filter: blur(40px); z-index: -1; animation: breathe 6s ease-in-out infinite; }
+@keyframes breathe { 50% { transform: scale(1.15); opacity: .7; } }
+.hero-x__content { position: relative; z-index: 1; text-align: center; width: var(--wide); padding: 6rem 0; pointer-events: none; }
+.hero-x__content a { pointer-events: auto; }
+.hero-x .eyebrow { color: #ff6b5e; }
+.hero-x__title { font-size: clamp(3.6rem, 12vw, 10rem); line-height: 1.08; text-shadow: 0 10px 60px rgba(0,0,0,.6); }
+.hero-x__title .line { display: block; }
+.hero-x .lede { color: rgba(245,245,247,.72); }
+.hero-x .grad { background: linear-gradient(90deg, #ff4d4d, #ffb199); -webkit-background-clip: text; background-clip: text; }
+.pill--light { background: #f5f5f7; color: #000; border-color: #f5f5f7; }
+.pill--ghost { color: #f5f5f7; border-color: rgba(245,245,247,.4); }
+.hero-x__scroll { position: absolute; bottom: 2rem; inset-inline: 0; text-align: center; font-size: .8rem; letter-spacing: .2em; color: rgba(245,245,247,.5); animation: nudge 2s ease-in-out infinite; }
+.hero-x__scroll::after { content: ""; display: block; width: 1px; height: 40px; margin: .6rem auto 0; background: linear-gradient(rgba(245,245,247,.6), transparent); }
+@keyframes nudge { 50% { transform: translateY(6px); } }
+
+/* Manifesto: pinned while its words light up one by one. */
+.manifesto { height: 260vh; position: relative; }
+.manifesto__sticky { position: sticky; top: 52px; height: calc(100svh - 52px); display: flex; flex-direction: column; justify-content: center; width: var(--wide); margin: 0 auto; }
+.manifesto__text { font-size: clamp(2rem, 5.4vw, 4.6rem); line-height: 1.55; font-weight: 900; margin: 0; max-width: 20ch; }
+[lang="en"] .manifesto__text { line-height: 1.15; letter-spacing: -.03em; max-width: 18ch; }
+.manifesto__text span { opacity: clamp(.12, calc(var(--p, 0) * (var(--n) + 6) - var(--i)), 1); transition: opacity .15s linear; }
+
+/* A photograph that opens to full width as it scrolls in. */
+.opener { padding: 6vh 0; }
+.opener__frame { margin: 0 auto; width: 100%; overflow: hidden; position: relative; scale: min(1, calc(.8 + var(--p, 0) * .45)); border-radius: max(0px, calc(56px - var(--p, 0) * 112px)); }
+.opener__frame img { width: 100%; height: 88svh; object-fit: cover; transform: translateY(calc((var(--p, 0) - .5) * -6%)) scale(1.12); }
+.opener__frame figcaption { position: absolute; inset: auto 0 0 0; padding: clamp(2rem, 6vw, 5rem); color: #fff; font-size: clamp(1.6rem, 4vw, 3.4rem); font-weight: 900; line-height: 1.4; background: linear-gradient(transparent, rgba(0,0,0,.65)); opacity: clamp(0, calc(var(--p, 0) * 3 - .9), 1); }
+
+/* Reveal on view. */
+[data-reveal] { opacity: 0; transform: translateY(40px); transition: opacity 1s cubic-bezier(.2,.8,.2,1), transform 1s cubic-bezier(.2,.8,.2,1); }
+[data-reveal].is-in { opacity: 1; transform: none; }
+.story-grid > [data-reveal]:nth-child(2) { transition-delay: .12s; }
+
+/* Marquee. */
+.marquee { margin-top: clamp(5rem, 12vh, 9rem); overflow: hidden; border-block: 1px solid var(--line); padding: 1.4rem 0; direction: ltr; }
+.marquee__track { display: flex; width: max-content; gap: 2.4rem; animation: marquee 40s linear infinite; font-size: clamp(2rem, 5vw, 4rem); font-weight: 900; color: var(--muted); }
+.marquee__track span { display: inline-flex; align-items: center; gap: 2.4rem; white-space: nowrap; }
+.marquee__track i { font-style: normal; color: var(--accent); font-size: .5em; }
+@keyframes marquee { to { transform: translateX(-33.333%); } }
+
+/* Bento of things I love. */
+.bento { margin-top: 2.4rem; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.2rem; }
+.bento__tile { border-radius: var(--radius); padding: clamp(1.8rem, 3vw, 2.8rem); background: var(--bg-2); min-height: 280px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; }
+.bento__tile h3 { font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900; margin: 0 0 .6rem; line-height: 1.2; }
+.bento__tile p { margin: 0; color: var(--muted); font-size: 1.1rem; line-height: 1.8; max-width: 32ch; }
+.bento__k { position: absolute; top: 1.6rem; inset-inline-start: 1.8rem; font-weight: 800; color: var(--muted); }
+.bento__tile--1 { grid-column: span 4; background: linear-gradient(135deg, #2a0710, #000); color: #fff; min-height: 380px; }
+.bento__tile--1 p, .bento__tile--1 .bento__k { color: rgba(255,255,255,.7); }
+.bento__tile--2 { grid-column: span 2; }
+.bento__tile--3 { grid-column: span 2; }
+.bento__tile--4 { grid-column: span 4; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+.bento__tile--4 p, .bento__tile--4 .bento__k { color: rgba(255,255,255,.85); }
+@media (max-width: 800px) { .bento { grid-template-columns: 1fr; } .bento__tile { grid-column: auto !important; min-height: 220px; } }
+
+.outro { text-align: center; padding-bottom: 2rem; }
+.outro .display { max-width: 16ch; margin: 0 auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; }
+  .marquee__track, .hero-x__glow, .hero-x__scroll { animation: none; }
+  .manifesto { height: auto; } .manifesto__sticky { position: static; height: auto; padding: 8rem 0; }
+  .manifesto__text span { opacity: 1; }
+  .opener__frame { scale: 1; border-radius: var(--radius); }
+}
+/* Lenis smooth scrolling. */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
