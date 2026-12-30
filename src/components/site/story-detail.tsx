@@ -20,7 +20,7 @@ export function StoryDetail({ metadata, children }: { metadata: StoryMetadata; c
       {metadata.cover && (
         <figure className="bleed"><img src={metadata.cover} alt="" /></figure>
       )}
-      <div className="story__body x:prose x:dark:prose-invert" data-pagefind-body>
+      <div className="story__body article-body" data-pagefind-body>
         {children}
       </div>
     </article>

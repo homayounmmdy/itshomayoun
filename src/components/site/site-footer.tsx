@@ -1,9 +1,9 @@
 "use client";
-import { ThemeSwitch } from "nextra-theme-blog";
 import { Search } from "nextra/components";
 import { Link } from "next-view-transitions";
 import { usePathname } from "next/navigation";
 import { T, type Lang } from "./i18n";
+import ThemeToggle from "./theme-toggle";
 
 export default function SiteFooter() {
   const path = usePathname() ?? "/";
@@ -12,7 +12,10 @@ export default function SiteFooter() {
   return (
     <footer className="site-footer" data-pagefind-ignore="all" dir={t.dir} lang={lang}>
       <div className="site-footer__inner">
-        <div className="site-footer__search"><Search placeholder={t.search} /></div>
+        <div className="site-footer__top">
+          <p className="site-footer__cta">{lang === "en" ? "Write, build, learn." : "بنویس، بساز، یاد بگیر."}</p>
+          <div className="site-footer__search"><Search placeholder={t.search} /></div>
+        </div>
         <div className="site-footer__links">
           <Link href={t.storiesHref}>{t.nav.stories}</Link>
           <Link href="/posts">{t.nav.archive}</Link>
@@ -22,9 +25,10 @@ export default function SiteFooter() {
         </div>
         <div className="site-footer__bottom">
           <span>© {new Date().getFullYear()} {t.rights}</span>
-          <ThemeSwitch />
+          <ThemeToggle label={lang === "en" ? "Light or dark" : "روشن یا تیره"} />
         </div>
       </div>
+      <div className="site-footer__word" aria-hidden="true">Homayoun</div>
     </footer>
   );
 }

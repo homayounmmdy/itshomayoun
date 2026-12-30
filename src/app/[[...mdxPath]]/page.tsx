@@ -2,9 +2,8 @@ import {generateStaticParamsFor, importPage} from 'nextra/pages'
 import {useMDXComponents as getMDXComponents} from '../../../mdx-components'
 import type {Metadata} from 'next'
 import React from "react";
-import {PostDetail} from "@/components/post-detail";
 import {StoryDetail, type StoryMetadata} from "@/components/site/story-detail";
-import {Prose} from "@/components/site/prose";
+import {ArticleDetail} from "@/components/site/article-detail";
 
 // Define types for params and metadata
 type PageParams = {
@@ -49,7 +48,7 @@ export default async function Page(props: PageProps) {
         // @ts-ignore
         <Wrapper toc={toc} metadata={metadata}>
             {isStoryPage && <StoryDetail metadata={metadata as StoryMetadata}>{content}</StoryDetail>}
-            {isPostPage && <Prose><PostDetail metadata={metadata}>{content}</PostDetail></Prose>}
+            {isPostPage && <ArticleDetail metadata={metadata} toc={toc} route={'/' + path.join('/')}>{content}</ArticleDetail>}
             {/* Home, /stories and /posts draw their own full-width layout. */}
             {!isStoryPage && !isPostPage && content}
         </Wrapper>

@@ -17,11 +17,11 @@ export default function SiteHeader() {
   return (
     <header className="site-header" data-pagefind-ignore="all" dir={t.dir} lang={lang}>
       <nav className="site-header__inner" aria-label={lang === "en" ? "Main" : "اصلی"}>
-        <Link href={t.home} className="site-header__brand">{lang === "en" ? "Homayoun" : "همایون"}</Link>
+        <Link href={t.home} className="site-header__brand"><i aria-hidden="true" />{lang === "en" ? "Homayoun" : "همایون"}</Link>
         <div className="site-header__links">
-          <Link href={t.storiesHref}>{t.nav.stories}</Link>
-          <Link href="/posts">{t.nav.archive}</Link>
-          <Link href="/playlists">{t.nav.lists}</Link>
+          <Link href={t.storiesHref} aria-current={path.includes("/stories") ? "page" : undefined}>{t.nav.stories}</Link>
+          <Link href="/posts" aria-current={path.startsWith("/posts") ? "page" : undefined}>{t.nav.archive}</Link>
+          <Link href="/playlists" aria-current={path.startsWith("/playlists") ? "page" : undefined}>{t.nav.lists}</Link>
           <Link href={otherHref(path, lang)} className="site-header__lang" title={t.switchTitle} hrefLang={lang === "en" ? "fa" : "en"}>{t.switchLabel}</Link>
         </div>
       </nav>
