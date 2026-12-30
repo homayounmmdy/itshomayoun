@@ -2,7 +2,8 @@ import {generateStaticParamsFor, importPage} from 'nextra/pages'
 import {useMDXComponents as getMDXComponents} from '../../../mdx-components'
 import type {Metadata} from 'next'
 import React from "react";
-import {PostDetail} from "@/components/post-detail";
+import {StoryDetail, type StoryMetadata} from "@/components/site/story-detail";
+import {ArticleDetail} from "@/components/site/article-detail";
 
 // Define types for params and metadata
 type PageParams = {
@@ -38,25 +39,18 @@ export default async function Page(props: PageProps) {
         metadata: CustomMetadata
     }
 
-    const isPostPage = params.mdxPath && params.mdxPath.length > 1 && params.mdxPath.includes('posts');
+    const path = params.mdxPath ?? []
+    const isPostPage = path.length > 1 && path[0] === 'posts'
+    const isStoryPage = path.length > 1 && path[0] === 'stories'
+    const content = <MDXContent {...props} params={params}/>
 
     return (
         // @ts-ignore
         <Wrapper toc={toc} metadata={metadata}>
-            {
-                isPostPage &&
-                <PostDetail metadata={metadata}>
-                    <MDXContent {...props} params={params}/>
-                </PostDetail>
-            }
-
-            {
-                !isPostPage &&
-                <>
-                    <MDXContent {...props} params={params}/>
-                </>
-            }
-
+            {isStoryPage && <StoryDetail metadata={metadata as StoryMetadata}>{content}</StoryDetail>}
+            {isPostPage && <ArticleDetail metadata={metadata} toc={toc} route={'/' + path.join('/')}>{content}</ArticleDetail>}
+            {/* Home, /stories and /posts draw their own full-width layout. */}
+            {!isStoryPage && !isPostPage && content}
         </Wrapper>
     )
 }

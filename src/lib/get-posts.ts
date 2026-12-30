@@ -2,6 +2,8 @@ import {normalizePages} from 'nextra/normalize-pages'
 import {getPageMap} from 'nextra/page-map'
 
 type GetPostsOptions = {
+    /** Which section: the technical archive (/posts, default) or the stories (/stories). */
+    section?: '/posts' | '/stories';
     first?: number;
     tags?: string[];
     excludeByTitle?: string;
@@ -19,16 +21,19 @@ export type PostItem = {
         enableComment: boolean;
         filePath: string;
         timestamp: number;
+        /** Stories: the article's language (fa or en) and its cover image under /public. */
+        lang?: 'fa' | 'en';
+        cover?: string;
     }
 }
 
 export async function getPosts(options: GetPostsOptions = {}): Promise<PostItem[]> {
-    const {first, tags, excludeByTitle} = options;
+    const {first, tags, excludeByTitle, section = '/posts'} = options;
 
     // get
     const {directories} = normalizePages({
-        list: await getPageMap('/posts'),
-        route: '/posts'
+        list: await getPageMap(section),
+        route: section
     })
 
     // Sort posts by date
@@ -67,11 +72,11 @@ export async function getPosts(options: GetPostsOptions = {}): Promise<PostItem[
 export async function getPostsCount(
     options: Omit<GetPostsOptions, 'first'> = {}
 ): Promise<number> {
-    const { tags, excludeByTitle } = options;
+    const { tags, excludeByTitle, section = '/posts' } = options;
 
     const { directories } = normalizePages({
-        list: await getPageMap('/posts'),
-        route: '/posts'
+        list: await getPageMap(section),
+        route: section
     })
 
     return directories.filter((post) => {
