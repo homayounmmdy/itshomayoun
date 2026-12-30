@@ -149,6 +149,7 @@
   }
 }
 
-article {
-    direction: rtl !important;
+/* Archive articles are Persian; stories set their own direction (src/components/site/story-detail.tsx). */
+.prose-page article, .prose-page .x\:prose {
+    direction: rtl;
 }

@@ -1,3 +1,4 @@
+import { Prose } from "@/components/site/prose";
 import { Posts } from "@/components/posts";
 import { Tags } from "@/components/tags";
 import { getTags } from "@/lib/get-tags";
@@ -28,12 +29,12 @@ export default async function TagPage(props: TagPageProps) {
   const decodedTag = decodeURIComponent(params.tag);
 
   return (
-    <>
+    <Prose>
       <h1>پست با تگ &quot;{decodedTag}&quot;</h1>
       <Posts tags={[decodedTag]} />
 
       <h2>تگ های بیشتر</h2>
       <Tags />
-    </>
+    </Prose>
   );
 }

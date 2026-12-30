@@ -1,3 +1,4 @@
+import { Prose } from "@/components/site/prose";
 import PlayListItem from "@/components/playlist-item";
 import SeeMore from "@/components/ui/see-more";
 import { getPlaylists } from "@/lib/playlist";
@@ -7,8 +8,8 @@ function AllPlayListsPage() {
   const AMOUNT_OF_POST_TO_SHOW = 3;
   const playlists = getPlaylists();
   return (
-    <>
-      <h2>تمامی فهرست های پخش</h2>
+    <Prose>
+      <h1>فهرست‌ها</h1>
       {playlists.map((playlist) => {
         const topPosts = playlist.posts.slice(0, AMOUNT_OF_POST_TO_SHOW);
         const playlistSlug = slugify(playlist.name);
@@ -29,7 +30,7 @@ function AllPlayListsPage() {
           </section>
         );
       })}
-    </>
+    </Prose>
   );
 }
 
