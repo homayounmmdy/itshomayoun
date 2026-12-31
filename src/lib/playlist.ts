@@ -11,6 +11,8 @@ export type Post = {
   slug: string;
   playlist: string;
   playlistOrder: number;
+  /** Minutes to read, at about 200 words a minute. */
+  minutes: number;
 };
 
 export type Playlist = {
@@ -29,7 +31,7 @@ export function getPlaylists(): Playlist[] {
     const fullPath = path.join(CONTENT_DIR, file);
     const source = fs.readFileSync(fullPath, "utf8");
 
-    const { data } = matter(source);
+    const { data, content } = matter(source);
 
     if (!data.playlist) continue;
 
@@ -40,6 +42,7 @@ export function getPlaylists(): Playlist[] {
       slug,
       playlist: data.playlist,
       playlistOrder: Number(data.playlistOrder ?? WITHOUT_PLAYLIST_NUMBER) ,
+      minutes: readingMinutes(content),
     };
 
     if (!playlists.has(data.playlist)) {
@@ -54,3 +57,25 @@ export function getPlaylists(): Playlist[] {
     posts: posts.sort((a, b) => a.playlistOrder - b.playlistOrder),
   }));
 }
+
+/** Minutes to read a post's text, at about 200 words a minute (code blocks count less). */
+export function readingMinutes(content: string): number {
+  const text = content.replace(/```[\s\S]*?```/g, (m) => m.split(/\s+/).slice(0, Math.ceil(m.split(/\s+/).length / 3)).join(" "));
+  const words = text.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / 200));
+}
+
+/** Minutes to read the post at a route such as /posts/x. */
+export function readingMinutesFor(route: string): number {
+  const file = path.join(CONTENT_DIR, route.replace(/^\//, "") + ".mdx");
+  if (!fs.existsSync(file)) return 0;
+  return readingMinutes(matter(fs.readFileSync(file, "utf8")).content);
+}
+
+/** The address of a series page. */
+export function seriesHref(name: string): string {
+  return `/playlists/${name.toLocaleLowerCase().replaceAll(" ", "-")}`;
+}
+
+const fa = (n: number) => n.toLocaleString("fa");
+export { fa };

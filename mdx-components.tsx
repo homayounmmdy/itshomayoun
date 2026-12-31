@@ -1,4 +1,6 @@
 import AboutMe from "@/components/about-me";
+import ArchiveHome from "@/components/archive-home";
+import AllPosts from "@/components/all-posts";
 import Playlists from "@/components/playlists";
 import { Posts } from "@/components/posts";
 import { Tags } from "@/components/tags";
@@ -33,6 +35,8 @@ export function useMDXComponents() {
     ...blogComponents,
     ...defaultComponents,
     AboutMe,
+    ArchiveHome,
+    AllPosts,
     Posts,
     Playlists,
     Tags,

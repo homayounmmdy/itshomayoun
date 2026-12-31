@@ -6,6 +6,8 @@ import { getPlaylists } from "@/lib/playlist";
 import { getPosts } from "@/lib/get-posts";
 import { slugify } from "@/lib/utils";
 import GiscusComments from "@/components/giscus-comments";
+import { MarkRead } from "@/components/series-progress";
+import { readingMinutesFor } from "@/lib/playlist";
 
 const longDate = (d: string) => new Date(d).toLocaleDateString("fa", { year: "numeric", month: "long", day: "numeric" });
 
@@ -27,15 +29,17 @@ export async function PostDetail({ metadata, toc = [], route, children }: Props)
 
   return (
     <div className="article-page">
+      <MarkRead slug={route} />
       <div className="read-progress" aria-hidden="true" />
       <header className="article-head">
         <nav className="crumbs" aria-label="مسیر">
-          <Link href="/posts">پست‌ها</Link>
+          <Link href="/posts">نوشته‌ها</Link>
           {series && <><span>/</span><Link href={`/playlists/${slugify(series.name)}`}>{series.name}</Link></>}
         </nav>
         <h1 className="article-title">{title}</h1>
         {metadata.description && <p className="article-lede">{metadata.description}</p>}
         <div className="article-meta">
+          <span>{readingMinutesFor(route).toLocaleString("fa")} دقیقه خواندن</span>
           {metadata.date && <time dateTime={String(metadata.date)}>{longDate(String(metadata.date))}</time>}
           {series && idx >= 0 && <span>بخش {(idx + 1).toLocaleString("fa")} از {series.posts.length.toLocaleString("fa")}</span>}
         </div>

@@ -27,10 +27,10 @@ export const Navbar: FC<NavbarProps> = ({ children, pageMap, className }) => {
         خانه
       </NavbarLink>
       <NavbarLink href="/posts">
-        پست ها
+        نوشته‌ها
       </NavbarLink>
       <NavbarLink href="/playlists">
-        فهرست پخش ها
+        سری‌ها
       </NavbarLink>
       <NavbarLink href="/rss.xml" target="_blank">
         RSS

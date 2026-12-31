@@ -1,5 +1,6 @@
 import CustomFooter from "@/components/custom-footer";
 import CustomHeader from "@/components/custom-header";
+import ReadingExtras from "@/components/reading-extras";
 import "@/styles/globals.css";
 import { Metadata } from "next";
 import localFont from "next/font/local";
@@ -36,6 +37,7 @@ export default async function RootLayout({ children }) {
           <CustomHeader />
           {children}
           <CustomFooter />
+          <ReadingExtras />
         </Layout>
       </body>
     </html>
