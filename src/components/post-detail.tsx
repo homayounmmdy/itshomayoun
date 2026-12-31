@@ -7,6 +7,13 @@ import { getPosts } from "@/lib/get-posts";
 import { slugify } from "@/lib/utils";
 import GiscusComments from "@/components/giscus-comments";
 import { MarkRead } from "@/components/series-progress";
+import { Listen } from "@/components/listen";
+import fs from "node:fs";
+import path from "node:path";
+
+const audioManifest: Record<string, { seconds: number }> = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(process.cwd(), "public/audio/manifest.json"), "utf8")); } catch { return {}; }
+})();
 import { readingMinutesFor } from "@/lib/playlist";
 
 const longDate = (d: string) => new Date(d).toLocaleDateString("fa", { year: "numeric", month: "long", day: "numeric" });
@@ -42,6 +49,9 @@ export async function PostDetail({ metadata, toc = [], route, children }: Props)
           <span>{readingMinutesFor(route).toLocaleString("fa")} دقیقه خواندن</span>
           {metadata.date && <time dateTime={String(metadata.date)}>{longDate(String(metadata.date))}</time>}
           {series && idx >= 0 && <span>بخش {(idx + 1).toLocaleString("fa")} از {series.posts.length.toLocaleString("fa")}</span>}
+        </div>
+        <div className="article-listen">
+          {(() => { const stem = route.split("/").pop()!; const rec = audioManifest[stem]; return <Listen src={rec ? `/audio/${stem}.mp3` : null} seconds={rec?.seconds} />; })()}
         </div>
         {metadata.tags?.length ? (
           <div className="chips">{metadata.tags.map((t) => <Link key={t} href={`/tags/${t}`} className="chip">{t}</Link>)}</div>

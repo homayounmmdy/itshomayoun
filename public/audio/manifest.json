@@ -1,0 +1,390 @@
+{
+ "a11y-color-contrast-cheatsheet": {
+  "hash": "92a74cfeef58",
+  "seconds": 90
+ },
+ "a11y-dynamic-content-live-regions": {
+  "hash": "973f99aa49d7",
+  "seconds": 141
+ },
+ "a11y-forms-inputs": {
+  "hash": "a217e95d8f90",
+  "seconds": 147
+ },
+ "a11y-images-media": {
+  "hash": "e48d7ed3de98",
+  "seconds": 155
+ },
+ "a11y-keyboard-focus-management": {
+  "hash": "fa433ae46eab",
+  "seconds": 168
+ },
+ "a11y-motion-animation": {
+  "hash": "1f686f13037f",
+  "seconds": 142
+ },
+ "a11y-proper-aria-usage": {
+  "hash": "b6b2e9b4e7a3",
+  "seconds": 151
+ },
+ "a11y-skip-to-main-content": {
+  "hash": "3fb73886a898",
+  "seconds": 133
+ },
+ "a11y-touch-target-zoom": {
+  "hash": "e6593d286123",
+  "seconds": 143
+ },
+ "clean-code-chapter-1-into": {
+  "hash": "a2ce4c91ca3e",
+  "seconds": 171
+ },
+ "clean-code-chapter-10-classes": {
+  "hash": "82e65ec8b7a8",
+  "seconds": 208
+ },
+ "clean-code-chapter-11-systems": {
+  "hash": "7a95c2e05ee2",
+  "seconds": 208
+ },
+ "clean-code-chapter-12-emergence": {
+  "hash": "cf34e4093294",
+  "seconds": 192
+ },
+ "clean-code-chapter-13-concurrency": {
+  "hash": "a8b174b29039",
+  "seconds": 209
+ },
+ "clean-code-chapter-14-successive-refinement": {
+  "hash": "a5475f8634ee",
+  "seconds": 155
+ },
+ "clean-code-chapter-15-refactoring-case-study": {
+  "hash": "be29dbb8f709",
+  "seconds": 142
+ },
+ "clean-code-chapter-16-serialdate-refactoring": {
+  "hash": "1e81e0484519",
+  "seconds": 202
+ },
+ "clean-code-chapter-17-smells-and-heuristics": {
+  "hash": "ba5f07e30ceb",
+  "seconds": 231
+ },
+ "clean-code-chapter-2-meaningful-names": {
+  "hash": "e625aecbad9a",
+  "seconds": 270
+ },
+ "clean-code-chapter-3-functions": {
+  "hash": "1516b37f348d",
+  "seconds": 318
+ },
+ "clean-code-chapter-4-comments": {
+  "hash": "91df02b9d12f",
+  "seconds": 283
+ },
+ "clean-code-chapter-5-formatting": {
+  "hash": "3993ed736cf4",
+  "seconds": 298
+ },
+ "clean-code-chapter-6-objects-and-data-structures": {
+  "hash": "afc405adaf20",
+  "seconds": 255
+ },
+ "clean-code-chapter-7-error-handling": {
+  "hash": "0908cbe8616a",
+  "seconds": 231
+ },
+ "clean-code-chapter-8-boundaries": {
+  "hash": "19343f8acf9a",
+  "seconds": 150
+ },
+ "clean-code-chapter-9-unit-tests": {
+  "hash": "1cf942982a56",
+  "seconds": 214
+ },
+ "legal-fundamentals-agpl-license-anatomy": {
+  "hash": "3d7499863d88",
+  "seconds": 244
+ },
+ "legal-fundamentals-apache-2-license-anatomy": {
+  "hash": "df7f0f4b65d0",
+  "seconds": 354
+ },
+ "legal-fundamentals-gplv3-license-anatomy": {
+  "hash": "f2cafa2fec7b",
+  "seconds": 340
+ },
+ "legal-fundamentals-mit-license-anatomy": {
+  "hash": "68a793e4b1bb",
+  "seconds": 298
+ },
+ "legal-fundamentals-why-license-matters": {
+  "hash": "5fc1b4decff5",
+  "seconds": 287
+ },
+ "pwa-app-installed-detection": {
+  "hash": "b09f6ce8e31f",
+  "seconds": 135
+ },
+ "pwa-app-shortcuts": {
+  "hash": "328219aaf575",
+  "seconds": 214
+ },
+ "pwa-background-sync-fetch": {
+  "hash": "fe5fca0622e6",
+  "seconds": 1350
+ },
+ "pwa-badge-api": {
+  "hash": "ebcbd0951495",
+  "seconds": 229
+ },
+ "pwa-battery-status-api": {
+  "hash": "8e9246eb8037",
+  "seconds": 184
+ },
+ "pwa-beforeinstallprompt-event": {
+  "hash": "2e82d048baeb",
+  "seconds": 228
+ },
+ "pwa-cache-strategies-guide": {
+  "hash": "5f0e5c070193",
+  "seconds": 318
+ },
+ "pwa-device-orientation-motion": {
+  "hash": "577823789f4d",
+  "seconds": 211
+ },
+ "pwa-file-system-access-api": {
+  "hash": "03783585e15d",
+  "seconds": 231
+ },
+ "pwa-google-play-twa": {
+  "hash": "0c07e7dd4b16",
+  "seconds": 334
+ },
+ "pwa-handwriting-recognition-api": {
+  "hash": "3bf31d8f7fc6",
+  "seconds": 207
+ },
+ "pwa-idle-detection-api": {
+  "hash": "6ac86231f386",
+  "seconds": 224
+ },
+ "pwa-indexeddb-storage": {
+  "hash": "fdf71e1ad8f2",
+  "seconds": 226
+ },
+ "pwa-install-prompt": {
+  "hash": "1313f9ed858e",
+  "seconds": 166
+ },
+ "pwa-localstorage-sessionstorage": {
+  "hash": "c3c107f8e557",
+  "seconds": 261
+ },
+ "pwa-media-capture-recording": {
+  "hash": "f7bec20e5d7c",
+  "seconds": 214
+ },
+ "pwa-mediadevices-api": {
+  "hash": "4a250308df33",
+  "seconds": 228
+ },
+ "pwa-microsoft-store-publishing": {
+  "hash": "4151a399190f",
+  "seconds": 263
+ },
+ "pwa-network-information-api": {
+  "hash": "e9a92a6b0617",
+  "seconds": 226
+ },
+ "pwa-offline-fallback": {
+  "hash": "7940a99a08f6",
+  "seconds": 205
+ },
+ "pwa-origin-private-file-system": {
+  "hash": "d28d68f7ce07",
+  "seconds": 314
+ },
+ "pwa-performance-optimization-guide": {
+  "hash": "682a401ec02f",
+  "seconds": 371
+ },
+ "pwa-security-authentication": {
+  "hash": "5ed488a587bc",
+  "seconds": 325
+ },
+ "pwa-service-worker-lifecycle": {
+  "hash": "20d4d86730e4",
+  "seconds": 206
+ },
+ "pwa-shape-detection-api": {
+  "hash": "753e3d8d9d51",
+  "seconds": 239
+ },
+ "pwa-splash-screen": {
+  "hash": "4055023f31f0",
+  "seconds": 222
+ },
+ "pwa-standalone-mode-detection": {
+  "hash": "7856870a4a95",
+  "seconds": 228
+ },
+ "pwa-storage-manager-api": {
+  "hash": "92cdcf2ab1be",
+  "seconds": 255
+ },
+ "pwa-tabbed-app-bar": {
+  "hash": "437783a99266",
+  "seconds": 235
+ },
+ "pwa-vibration-api": {
+  "hash": "5154eb72042f",
+  "seconds": 171
+ },
+ "pwa-wake-lock-api": {
+  "hash": "e4d5cebf15bc",
+  "seconds": 249
+ },
+ "pwa-web-app-manifest": {
+  "hash": "f5addb8177b4",
+  "seconds": 156
+ },
+ "pwa-web-bluetooth-api": {
+  "hash": "0e5adf2f54fd",
+  "seconds": 225
+ },
+ "pwa-web-hid-api": {
+  "hash": "fdcd3883f631",
+  "seconds": 203
+ },
+ "pwa-web-nfc-api": {
+  "hash": "f94f8218c772",
+  "seconds": 222
+ },
+ "pwa-web-serial-api": {
+  "hash": "41d4c6213e96",
+  "seconds": 250
+ },
+ "pwa-web-share-api-target": {
+  "hash": "10b06bbf4c1b",
+  "seconds": 241
+ },
+ "pwa-webgpu-advanced-graphics": {
+  "hash": "c8482ea15630",
+  "seconds": 213
+ },
+ "sd-dns-and-webserver": {
+  "hash": "3c3452e89a00",
+  "seconds": 94
+ },
+ "ydiw-s1-api-call-in-component-body": {
+  "hash": "9e71b538b05d",
+  "seconds": 98
+ },
+ "ydiw-s1-conditional-rendering-with-and": {
+  "hash": "a98c41935944",
+  "seconds": 87
+ },
+ "ydiw-s1-derived-state-in-usestate": {
+  "hash": "de815952f466",
+  "seconds": 89
+ },
+ "ydiw-s1-direct-state-mutation": {
+  "hash": "067a6a23bc82",
+  "seconds": 83
+ },
+ "ydiw-s1-final-summary-roadmap": {
+  "hash": "a322fa33d178",
+  "seconds": 211
+ },
+ "ydiw-s1-form-state-management": {
+  "hash": "f0505abcffb1",
+  "seconds": 79
+ },
+ "ydiw-s1-missing-cleanup-event-listeners": {
+  "hash": "99d3396a0a3d",
+  "seconds": 93
+ },
+ "ydiw-s1-missing-code-splitting": {
+  "hash": "05b891d08861",
+  "seconds": 114
+ },
+ "ydiw-s1-missing-custom-hooks": {
+  "hash": "3bea27f3ff3e",
+  "seconds": 102
+ },
+ "ydiw-s1-missing-error-boundary": {
+  "hash": "220db240e9d7",
+  "seconds": 99
+ },
+ "ydiw-s1-nested-object-usestate": {
+  "hash": "07878e5aafb0",
+  "seconds": 77
+ },
+ "ydiw-s1-object-array-in-dependency": {
+  "hash": "8f1d7b18505b",
+  "seconds": 96
+ },
+ "ydiw-s1-overusing-memoization": {
+  "hash": "38e0158817d2",
+  "seconds": 101
+ },
+ "ydiw-s1-overusing-react-memo": {
+  "hash": "8506452a68b7",
+  "seconds": 101
+ },
+ "ydiw-s1-prop-drilling-context": {
+  "hash": "d1bb81267a50",
+  "seconds": 86
+ },
+ "ydiw-s1-server-state-with-usestate": {
+  "hash": "dded9b1e7255",
+  "seconds": 145
+ },
+ "ydiw-s1-stale-closure-problem": {
+  "hash": "ebb04d8c0cb3",
+  "seconds": 102
+ },
+ "ydiw-s1-testing-implementation-details": {
+  "hash": "fb6bc980e11c",
+  "seconds": 103
+ },
+ "ydiw-s1-typescript-any-type": {
+  "hash": "3900e1c5e584",
+  "seconds": 117
+ },
+ "ydiw-s1-useeffect-wrong-dependency": {
+  "hash": "0fed0fbe14a9",
+  "seconds": 94
+ },
+ "ydiw-s1-useref-wrong-usage": {
+  "hash": "15cda430df5f",
+  "seconds": 103
+ },
+ "ydiw-s1-usestate-complex-state": {
+  "hash": "e5eca922d73e",
+  "seconds": 87
+ },
+ "ydiw-s1-usestate-for-constants": {
+  "hash": "bb85d1186102",
+  "seconds": 77
+ },
+ "ydiw-s1-wrong-key-index": {
+  "hash": "f4a20535e41a",
+  "seconds": 72
+ },
+ "ydiw-s1-wrong-protected-routes": {
+  "hash": "e678205b0208",
+  "seconds": 99
+ },
+ " pwa-contact-picker-api": {
+  "hash": "89b225279521",
+  "seconds": 184
+ },
+ " pwa-geolocation-api": {
+  "hash": "e948a9b37ba9",
+  "seconds": 213
+ }
+}
