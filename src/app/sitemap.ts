@@ -1,4 +1,3 @@
-import {SITE_URL} from '@/lib/site'
 import type {MetadataRoute} from 'next'
 import {Folder, MdxFile, Meta, MetaJsonFile, PageMapItem} from 'nextra'
 import {getPageMap} from 'nextra/page-map'
@@ -85,10 +84,10 @@ const parsePageMapItems = (items: PageMapItem[]): SitemapEntry[] => {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const baseUrl = SITE_URL
+    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://itshomayoun.vercel.app'
     const pageMap = await getPageMap()
 
-    const entries = [...parsePageMapItems(pageMap), {url: '/en', lastModified: new Date().toISOString()}, {url: '/en/stories', lastModified: new Date().toISOString()}]
+    const entries = parsePageMapItems(pageMap)
 
     return entries.map((entry) => ({
         url: `${baseUrl}${entry.url}`,

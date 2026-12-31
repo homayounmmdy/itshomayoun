@@ -1,6 +1,5 @@
-import { ListPage } from "@/components/site/list-page";
-import { getPosts } from "@/lib/get-posts";
-import { formatDate } from "@/lib/format-date";
+import { Posts } from "@/components/posts";
+import { Tags } from "@/components/tags";
 import { getTags } from "@/lib/get-tags";
 import type { Metadata } from "next";
 
@@ -27,13 +26,14 @@ export async function generateStaticParams(): Promise<TagPageParams[]> {
 export default async function TagPage(props: TagPageProps) {
   const params = await props.params;
   const decodedTag = decodeURIComponent(params.tag);
-  const posts = await getPosts({ tags: [decodedTag] });
+
   return (
-    <ListPage
-      back={{ href: "/posts", label: "آرشیو فنی" }}
-      kicker={`${posts.length.toLocaleString("fa")} مقاله با تگ`}
-      title={`#${decodedTag}`}
-      items={posts.map((p) => ({ href: p.route, title: p.title, note: formatDate(p.frontMatter.date) ?? undefined }))}
-    />
+    <>
+      <h1>پست با تگ &quot;{decodedTag}&quot;</h1>
+      <Posts tags={[decodedTag]} />
+
+      <h2>تگ های بیشتر</h2>
+      <Tags />
+    </>
   );
 }

@@ -7,12 +7,11 @@ const GiscusComments = () => {
     return (
         <Giscus
             id="comments"
-            repo="phucbm/nextra-blog-starter"
-            repoId="R_kgDONxvZHA"
+            repo="homayounmmdy/itshomayoun"
+            repoId="R_kgDOT9uvsA"
             category="Announcements"
-            categoryId="DIC_kwDONxvZHM4Cmh3a"
+            categoryId="DIC_kwDOT9uvsM4DO1mw"
             mapping="pathname"
-            term="Welcome to @giscus/react component!"
             reactionsEnabled="1"
             emitMetadata="0"
             inputPosition="top"
