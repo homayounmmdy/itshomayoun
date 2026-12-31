@@ -1,8 +1,7 @@
-import {SITE_URL} from '@/lib/site'
 import type {MetadataRoute} from 'next'
 
 export default function robots(): MetadataRoute.Robots {
-    const baseUrl = SITE_URL
+    const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://itshomayoun.vercel.app'
     return {
         rules: {
             userAgent: '*',

@@ -1,7 +1,4 @@
 import AboutMe from "@/components/about-me";
-import Home from "@/components/site/home";
-import Archive from "@/components/site/archive";
-import StoriesIndex from "@/components/site/stories-index";
 import Playlists from "@/components/playlists";
 import { Posts } from "@/components/posts";
 import { Tags } from "@/components/tags";
@@ -40,8 +37,5 @@ export function useMDXComponents() {
     Playlists,
     Tags,
     TopicConstellation,
-    Home,
-    Archive,
-    StoriesIndex,
   };
 }

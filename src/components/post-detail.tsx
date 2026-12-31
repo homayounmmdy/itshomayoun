@@ -1,39 +1,80 @@
-// @flow
-import * as React from 'react';
-import {Link} from "next-view-transitions";
-import {IconArrowBack, IconPoint} from "@tabler/icons-react";
-import {formatDate} from "@/lib/format-date";
+import type { ReactNode } from "react";
+import { Link } from "next-view-transitions";
+import fixRTL from "rtl-text-tools";
+import type { CustomMetadata } from "@/app/[[...mdxPath]]/page";
+import { getPlaylists } from "@/lib/playlist";
+import { getPosts } from "@/lib/get-posts";
+import { slugify } from "@/lib/utils";
 import GiscusComments from "@/components/giscus-comments";
-import {CustomMetadata} from "@/app/[[...mdxPath]]/page";
-import {Posts} from "@/components/posts";
 
-type Props = {
-    metadata: CustomMetadata;
-    children: React.ReactNode;
-};
+const longDate = (d: string) => new Date(d).toLocaleDateString("fa", { year: "numeric", month: "long", day: "numeric" });
 
-export function PostDetail({metadata, children}: Props) {
-    return (
-        <>
-            <div className="flex items-center gap-4 text-sm mb-6">
-                <Link href="/posts" className="hover:underline no-underline flex items-center gap-1">
-                    <IconArrowBack className="w-4"/>
-                    برگشت به آرشیو فنی
-                </Link>
-                <IconPoint className="w-3"/>
-                <div>{formatDate(metadata.date)}</div>
-            </div>
+type Heading = { depth: number; value: unknown; id: string };
+type Props = { metadata: CustomMetadata & { playlist?: string; description?: string }; toc?: Heading[]; route: string; children: ReactNode };
 
-            {children}
+/**
+ * An article of the technical archive: a quiet header, a reading column with a sticky table of contents beside it on
+ * wide screens, a reading-progress line, and the previous and next articles of its series.
+ */
+export async function PostDetail({ metadata, toc = [], route, children }: Props) {
+  const title = fixRTL(String(metadata.title ?? ""), "persian");
+  const series = metadata.playlist ? getPlaylists().find((p) => p.name === metadata.playlist) : undefined;
+  const idx = series ? series.posts.findIndex((p) => p.slug === route) : -1;
+  const prev = idx > 0 ? series!.posts[idx - 1] : undefined;
+  const next = series && idx >= 0 && idx < series.posts.length - 1 ? series.posts[idx + 1] : undefined;
+  const related = series ? [] : (await getPosts({ tags: metadata.tags, excludeByTitle: metadata.title as string, first: 4 }));
+  const headings = toc.filter((h) => h.depth <= 3 && typeof h.value === "string");
 
-            <h2>مشابه</h2>
-            <Posts tags={metadata.tags} excludeByTitle={metadata.title as string} first={5}/>
+  return (
+    <div className="article-page">
+      <div className="read-progress" aria-hidden="true" />
+      <header className="article-head">
+        <nav className="crumbs" aria-label="مسیر">
+          <Link href="/posts">پست‌ها</Link>
+          {series && <><span>/</span><Link href={`/playlists/${slugify(series.name)}`}>{series.name}</Link></>}
+        </nav>
+        <h1 className="article-title">{title}</h1>
+        {metadata.description && <p className="article-lede">{metadata.description}</p>}
+        <div className="article-meta">
+          {metadata.date && <time dateTime={String(metadata.date)}>{longDate(String(metadata.date))}</time>}
+          {series && idx >= 0 && <span>بخش {(idx + 1).toLocaleString("fa")} از {series.posts.length.toLocaleString("fa")}</span>}
+        </div>
+        {metadata.tags?.length ? (
+          <div className="chips">{metadata.tags.map((t) => <Link key={t} href={`/tags/${t}`} className="chip">{t}</Link>)}</div>
+        ) : null}
+      </header>
 
-            {metadata.enableComment === true &&
-                <div className="pt-32">
-                    <GiscusComments/>
-                </div>
-            }
-        </>
-    );
+      {headings.length > 2 && (
+        <details className="article-toc">
+          <summary>در این مقاله</summary>
+          <ol>
+            {headings.map((h) => (
+              <li key={h.id} className={h.depth === 3 ? "is-sub" : undefined}><a href={`#${h.id}`}>{h.value as string}</a></li>
+            ))}
+          </ol>
+        </details>
+      )}
+
+      <div className="article-body" data-pagefind-body>{children}</div>
+
+      {(prev || next) && (
+        <nav className="series-nav" aria-label="سری">
+          {prev ? <Link href={prev.slug} className="series-nav__item"><span>قبلی</span><strong>{fixRTL(prev.title, "persian")}</strong></Link> : <span />}
+          {next ? <Link href={next.slug} className="series-nav__item series-nav__item--next"><span>بعدی</span><strong>{fixRTL(next.title, "persian")}</strong></Link> : <span />}
+        </nav>
+      )}
+
+      {related.length > 0 && (
+        <section className="related">
+          <h2>مقاله‌های مرتبط</h2>
+          <ol className="related__list">
+            {related.map((p) => <li key={p.route}><Link href={p.route}>{fixRTL(p.title, "persian")}</Link></li>)}
+          </ol>
+        </section>
+      )}
+      <section className="article-comments" aria-label="نظرها">
+        <GiscusComments />
+      </section>
+    </div>
+  );
 }
